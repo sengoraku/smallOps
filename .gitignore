@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.vscode/
+__pycache__/
+python/bench_*.py
+python/sample*.py
+python/test_output.txt
+python/trivial_test.py
