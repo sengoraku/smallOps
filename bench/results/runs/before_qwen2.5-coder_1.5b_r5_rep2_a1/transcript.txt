@@ -1,0 +1,22 @@
+smallOps — supervised small-model agent loop
+
+
+Model: qwen2.5-coder:1.5b
+  Good at: small components, basic forms, simple CRUD logic
+  Weak at: architecture decisions, long multi-step tasks
+
+
+=== Step 1/10 ===
+
+--- Proposed action ---
+Type: read_file
+Details: {
+  "action": "read_file",
+  "path": "example.py"
+}
+
+Risk level: LOW
+Proceed? [y/N]: Result: Error executing action: [Errno 2] No such file or directory: 'example.py'
+
+=== Step 2/10 ===
+Unknown action type 'create_file' from model. Stopping.

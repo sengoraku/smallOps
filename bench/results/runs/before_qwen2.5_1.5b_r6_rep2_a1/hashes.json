@@ -1,0 +1,10 @@
+{
+  "before": {
+    "trivial_test.py": "03e693d9f2f687e0f40e36a8df7fcb4d1c22974012b7c2a55c000eb30f305824",
+    "main.py": "f6634e4d95ecf29d1c3f60738c5d231d4d783daefcfdbb179acd3002b452ec5e"
+  },
+  "after": {
+    "trivial_test.py": "8b7f0d8906f0ac494b7af771b15142f81a7b154e7c746d70c8b6c44de61df482",
+    "main.py": "f6634e4d95ecf29d1c3f60738c5d231d4d783daefcfdbb179acd3002b452ec5e"
+  }
+}

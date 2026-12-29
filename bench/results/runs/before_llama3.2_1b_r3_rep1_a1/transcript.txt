@@ -1,0 +1,1 @@
+Infrastructure interruption: attempt directory existed without a recorded result.

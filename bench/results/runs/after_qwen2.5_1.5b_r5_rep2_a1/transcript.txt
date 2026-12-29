@@ -1,0 +1,20 @@
+smallOps — supervised small-model agent loop
+
+
+No profile data for 'qwen2.5:1.5b' yet — proceed with caution.
+
+
+=== Step 1/10 ===
+Corrective retry 1/5 (1/2 consecutive): Unknown action 'create_file'.
+Corrective retry 2/5 (2/2 consecutive): Unknown action 'create_file'.
+Corrective retry limit reached (2 consecutive, 2 this session). Stopping.
+
+=== Session summary ===
+Files created: none
+Files modified: none
+Files deleted: none
+Commands run: none
+Corrective retries: 2
+Rejected actions: 0
+Stop reason: corrective retry limit
+Model final claim: none

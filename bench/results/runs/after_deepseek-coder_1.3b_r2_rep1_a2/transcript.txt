@@ -1,0 +1,26 @@
+smallOps — supervised small-model agent loop
+
+
+Model: deepseek-coder:1.3b
+  Good at: small code edits, syntax fixes, simple single-file functions
+  Weak at: multi-file reasoning, complex logic, long context
+
+
+=== Step 1/10 ===
+Corrective retry 1/5 (1/2 consecutive): Unknown action 'None'.
+Model request failed (attempt 1/3): HTTP Error 500: Internal Server Error
+Retrying in 3 seconds...
+Model request failed (attempt 2/3): timed out
+Retrying in 3 seconds...
+Model request failed (attempt 3/3): HTTP Error 500: Internal Server Error
+Model request failed; stopping: Model request failed after 3 attempts: HTTP Error 500: Internal Server Error
+
+=== Session summary ===
+Files created: none
+Files modified: none
+Files deleted: none
+Commands run: none
+Corrective retries: 1
+Rejected actions: 0
+Stop reason: model request failed
+Model final claim: none

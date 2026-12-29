@@ -1,0 +1,41 @@
+smallOps — supervised small-model agent loop
+
+
+Model: qwen2.5-coder:1.5b
+  Good at: small components, basic forms, simple CRUD logic
+  Weak at: architecture decisions, long multi-step tasks
+
+
+=== Step 1/10 ===
+
+--- Proposed action ---
+Type: read_file
+Details: {
+  "action": "read_file",
+  "path": "bench_test.py"
+}
+
+Risk level: LOW
+Proceed? [y/N]: Result: print('hello')
+
+
+=== Step 2/10 ===
+
+--- Proposed action ---
+Type: write_file
+Path: bench_test.py
+
+--- Diff preview ---
+--- bench_test.py (current)
++++ bench_test.py (proposed)
+@@ -1 +1,3 @@
+ print('hello')
++
++# this prints a greeting
+
+Risk level: MEDIUM
+Proceed? [y/N]: Result: Wrote to bench_test.py
+
+=== Step 3/10 ===
+
+✅ Done: Wrote to bench_test.py

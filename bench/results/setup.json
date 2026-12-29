@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-29",
+  "platform": "Linux-6.14.0-37-generic-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count": 8,
+  "memory_total": "7943628 kB",
+  "version": "0.40.21",
+  "models": {
+    "deepseek-coder:1.3b": "3ddd2d3fc8d2b5fe039d18f859271132fd9c7960ef0be1864984442dc2a915d3",
+    "qwen2.5-coder:1.5b": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+    "qwen2.5:1.5b": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "llama3.2:1b": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878"
+  },
+  "warmup": {
+    "deepseek-coder:1.3b": {
+      "seconds": 24.884,
+      "response_received": false,
+      "error": "HTTP Error 500: Internal Server Error"
+    },
+    "qwen2.5-coder:1.5b": {
+      "seconds": 4.211,
+      "response_received": true
+    },
+    "qwen2.5:1.5b": {
+      "seconds": 5.288,
+      "response_received": true
+    },
+    "llama3.2:1b": {
+      "seconds": 6.529,
+      "response_received": true
+    }
+  }
+}

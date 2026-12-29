@@ -1,0 +1,10 @@
+{
+  "before": {
+    "main.py": "5cc7145a6d1760e845c3540fb5b36ae44fe812f42cb7325bce0c0bb2c6732e3b"
+  },
+  "after": {
+    "counter.py": "74f45bbefdc4060de14dbbaf8d2689f72fbedb74b38150ea805f92183faede75",
+    "test_counter.py": "9eb241e5aa968bbf847426f9acba0146d2b2eaa9db12727bcf82aad37afbbaa3",
+    "main.py": "5cc7145a6d1760e845c3540fb5b36ae44fe812f42cb7325bce0c0bb2c6732e3b"
+  }
+}

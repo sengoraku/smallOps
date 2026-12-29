@@ -1,0 +1,42 @@
+smallOps — supervised small-model agent loop
+
+
+Model: qwen2.5-coder:1.5b
+  Good at: small components, basic forms, simple CRUD logic
+  Weak at: architecture decisions, long multi-step tasks
+
+
+=== Step 1/10 ===
+
+--- Proposed action ---
+Type: write_file
+Path: counter.py
+
+--- Diff preview ---
+--- counter.py (current)
++++ counter.py (proposed)
+@@ -0,0 +1,7 @@
++def increment(n):
++    return n + 1
++
++if __name__ == '__main__':
++    print(increment(5))
++
++python3 test_counter.py
+
+Risk level: MEDIUM
+Proceed? [y/N]: Result: Wrote 'counter.py' (checked by re-reading the file).
+
+=== Step 2/10 ===
+
+✅ Done: Wrote 'counter.py' (checked by re-reading the file).
+
+=== Session summary ===
+Files created: counter.py
+Files modified: none
+Files deleted: none
+Commands run: none
+Corrective retries: 0
+Rejected actions: 0
+Stop reason: model said done
+Model final claim: Wrote 'counter.py' (checked by re-reading the file).
