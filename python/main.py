@@ -13,6 +13,7 @@ MAX_STEPS = 10
 MAX_CORRECTIVE_RETRIES_CONSECUTIVE = 2
 MAX_CORRECTIVE_RETRIES_SESSION = 5
 MAX_CONSECUTIVE_REJECTIONS = 3
+MAX_HUMAN_REVISION_REQUESTS = 2
 VALID_ACTIONS = {
     "read_file", "write_file", "insert_line", "replace_line", "list_dir", "run_command", "done"
 }
@@ -175,8 +176,12 @@ def confirm_action(action_type, details, risk):
     if risk == "high":
         print("\n⚠️  This is a HIGH RISK action and requires explicit confirmation.")
 
-    answer = input("Proceed? [y/N]: ").strip().lower()
-    return answer == "y"
+    answer = input("Proceed? [y=approve / r=revise / Enter=cancel]: ").strip().lower()
+    if answer == "y":
+        return "approve"
+    if answer == "r":
+        return "revise"
+    return "cancel"
 
 
 def same_code(a, b):
@@ -350,6 +355,11 @@ def print_session_summary(before, after, action_log, corrective_retries, stop_re
         for event in action_log
     )
     print(f"Corrective retries: {corrective_retries}")
+    human_revisions = sum(
+        event.get("type") == "action" and event.get("status") == "revision_requested"
+        for event in action_log
+    )
+    print(f"Human revision requests: {human_revisions}")
     print(f"Rejected actions: {rejections}")
     print(f"Stop reason: {stop_reason}")
     print(f"Model final claim: {model_claim if model_claim is not None else 'none'}")
@@ -468,6 +478,7 @@ def run_task(model, task_description):
     corrective_retries = 0
     consecutive_retries = 0
     consecutive_rejections = 0
+    human_revision_requests = 0
     last_action_signature = None
     action_log = []
     model_claim = None
@@ -608,7 +619,48 @@ def run_task(model, task_description):
 
         risk = classify_risk(run_type, run_action)
 
-        if not confirm_action(run_type, run_action, risk):
+        decision = confirm_action(run_type, run_action, risk)
+        if decision == "revise":
+            if human_revision_requests >= MAX_HUMAN_REVISION_REQUESTS:
+                print(
+                    "Stopping: reached "
+                    f"{MAX_HUMAN_REVISION_REQUESTS} human revision requests."
+                )
+                stop_reason = "human revision limit"
+                break
+
+            reason = input("Why should the model revise this action? (optional): ").strip()
+            if not reason:
+                reason = "The proposed action was rejected. Propose a corrected action."
+            human_revision_requests += 1
+            event = {
+                "type": "action",
+                "action": action_type,
+                "status": "revision_requested",
+                "reason": reason,
+            }
+            if action.get("path") is not None:
+                event["path"] = action["path"]
+            if action.get("command") is not None:
+                event["command"] = action["command"]
+            action_log.append(event)
+            messages.append({"role": "assistant", "content": json.dumps(action)})
+            messages.append({
+                "role": "user",
+                "content": (
+                    "The owner rejected the proposed action before execution. "
+                    f"Reason: {reason} No part of that action was performed. "
+                    "Propose a corrected action as one valid JSON object. "
+                    "Do not claim the task is complete unless it is actually complete."
+                ),
+            })
+            print(
+                f"Revision requested ({human_revision_requests}/"
+                f"{MAX_HUMAN_REVISION_REQUESTS}); the revised action will need approval."
+            )
+            continue
+
+        if decision not in (True, "approve"):
             print("Action cancelled by user. Stopping task.")
             stop_reason = "user cancelled action"
             event = {"type": "action", "action": action_type, "status": "cancelled"}

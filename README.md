@@ -127,7 +127,7 @@ Expected output is `hello`.
 
 smallOps is supervised, not sandboxed.
 
-- **You approve each action.** The model cannot approve its own proposals. Read the displayed command or diff before entering `y`.
+- **You approve each action.** The model cannot approve its own proposals. Read the displayed command or diff before entering `y`. At the prompt, `r` asks the model for a revised proposal; you must still approve the new proposal. You can enter a short reason for the revision. Enter or any other response cancels the task. Revision requests are capped at two per session.
 - **Approval does not make an action safe.** `run_command` uses the shell with your account's permissions. An approved command can affect files outside the project or perform other system changes. Do not approve commands you do not understand.
 - **File path checks are limited.** File creation and line edits are checked to keep their resolved paths inside the current working folder. This is not operating-system isolation. Review paths and use a disposable folder for experiments.
 - **Risk labels are heuristics.** The program uses fixed rules, including sensitive-path checks and diff size. A low or medium label is not a guarantee that a change is harmless.
